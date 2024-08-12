@@ -38,3 +38,13 @@ exports.jwtPassport = passport.use(
 );
 
 exports.verifyUser = passport.authenticate('jwt', {session: false});
+
+exports.verifyAdmin = (req, res, next) => {
+    if (req.user && req.user.admin) {
+        return next(); // The user is an admin, proceed to next middleware
+    } else {
+        const err = new Error('You are not authorized to perform this operation!')
+        err.status = 403;
+        return next(err); // The user is not an admin, return an error
+    }
+};
