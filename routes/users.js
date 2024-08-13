@@ -6,14 +6,15 @@ const authenticate = require('../authenticate');
 const router = express.Router();
 
 /* GET users listing. */
-router.get('/', authenticate.verifyUser, authenticate.verifyAdmin, (req, res, next) => {
-    User.find({})
-    .then(users => {
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'application/json');
-      res.json(users);
-    })
-    .catch(err => next(err));
+router.get('/', authenticate.verifyUser, authenticate.verifyAdmin, async (req, res, next) => {
+    try {
+        const users = await User.find({});
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.json(users);
+    } catch (err) {
+        next(err);
+    }
 });
 
 router.post('/signup', async (req, res) => {
