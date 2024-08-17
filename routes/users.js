@@ -44,12 +44,38 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-router.post('/login', passport.authenticate('local', { session: false }), (req, res) => {
+router.post('/login', (req, res, next) => {
+  console.log('Login route hit');
+  next();
+}, passport.authenticate('local', { session: false }), (req, res) => {
+  console.log('Authentication passed');
   const token = authenticate.getToken({ _id: req.user._id });
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/json');
   res.json({ success: true, token: token, status: 'You are successfully logged in!' });
 });
+
+/*router.post('/login', (req, res, next) => {
+  passport.authenticate('local', { session: false }, (err, user, info) => {
+      if (err || !user) {
+          return res.status(400).json({
+              message: 'Something went wrong',
+              user: user
+          });
+      }
+      const token = authenticate.getToken({ _id: user._id });
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json');
+      res.json({ success: true, token: token, status: 'You are successfully logged in!' });
+  })(req, res, next);
+});
+
+/* router.post('/login', passport.authenticate('local', { session: false }), (req, res) => {
+  const token = authenticate.getToken({ _id: req.user._id });
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json');
+  res.json({ success: true, token: token, status: 'You are successfully logged in!' });
+}); */
 
 router.get('/logout', (req, res, next) => {
   if (req.session) {
