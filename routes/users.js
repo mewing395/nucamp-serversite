@@ -2,11 +2,12 @@ const express = require('express');
 const User = require('../models/user');
 const passport = require('passport');
 const authenticate = require('../authenticate');
+const cors = require('./cors');
 
 const router = express.Router();
 
 /* GET users listing. */
-router.get('/', authenticate.verifyUser, authenticate.verifyAdmin, async (req, res, next) => {
+router.get('/', cors.corsWithOptions, authenticate.verifyUser, authenticate.verifyAdmin, async (req, res, next) => {
     try {
         const users = await User.find({});
         res.statusCode = 200;
@@ -17,7 +18,7 @@ router.get('/', authenticate.verifyUser, authenticate.verifyAdmin, async (req, r
     }
 });
 
-router.post('/signup', async (req, res) => {
+router.post('/signup', cors.corsWithOptions, async (req, res) => {
   try {
     // Register the user with username and password
     const user = new User({ username: req.body.username });
@@ -44,7 +45,7 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-router.post('/login', (req, res, next) => {
+router.post('/login', cors.corsWithOptions, (req, res, next) => {
   console.log('Login route hit');
   next();
 }, passport.authenticate('local', { session: false }), (req, res) => {
@@ -77,7 +78,7 @@ router.post('/login', (req, res, next) => {
   res.json({ success: true, token: token, status: 'You are successfully logged in!' });
 }); */
 
-router.get('/logout', (req, res, next) => {
+router.get('/logout', cors.corsWithOptions, (req, res, next) => {
   if (req.session) {
     req.session.destroy(err => {
       if (err) {
