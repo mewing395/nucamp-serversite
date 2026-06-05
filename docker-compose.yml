@@ -1,0 +1,19 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: nucampsite-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: .
+    container_name: nucampsite-server
+    ports:
+      - "3443:3443"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
