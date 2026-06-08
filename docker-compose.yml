@@ -14,6 +14,11 @@ services:
       - "3443:3443"
     depends_on:
       - mongo
+    environment:
+      - MONGO_URL=${MONGO_URL}
+      - SECRET_KEY=${SECRET_KEY}
+      - FACEBOOK_CLIENT_ID=${FACEBOOK_CLIENT_ID}
+      - FACEBOOK_CLIENT_SECRET=${FACEBOOK_CLIENT_SECRET} 
 
 volumes:
   mongo-data:
